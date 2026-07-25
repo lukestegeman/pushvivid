@@ -1,0 +1,736 @@
+{
+  "energy_conversion": {
+    "min.5.0.max.-1.0.units.MeV": 5.0,
+    "min.10.0.max.-1.0.units.MeV_min.5.0.max.-1.0.units.MeV": 5.0,
+    "min.10.0.max.-1.0.units.MeV_min.15.8.max.39.8.units.MeV": 10.0,
+    "min.10.0.max.-1.0.units.MeV": 10.0,
+    "min.30.0.max.-1.0.units.MeV": 30.0,
+    "min.50.0.max.-1.0.units.MeV": 50.0,
+    "min.100.0.max.-1.0.units.MeV": 100.0
+  },
+  "threshold_conversion": {
+    "threshold.1.0.units.1 / (cm2 s sr)": 1.0,
+    "threshold.10.0.units.1 / (cm2 s sr)": 10.0,
+    "threshold.1.0.units.1 / (s sr cm2)": 1.0,
+    "threshold.10.0.units.1 / (s sr cm2)": 10.0,
+    "threshold.5.0.units.1 / (cm2 s sr)": 5.0
+  },
+  "observatories_to_rename": {
+    "GOES-": "GOES"
+  },
+  "keys_to_rename": {
+    "Observatory": "observatory",
+    "Observed SEP All Clear": "obsAllClear",
+    "Observed SEP Probability": "obsProb",
+    "Observed SEP Threshold Crossing Time": "sepDate",
+    "Observed SEP Start Time": "obsStartTime",
+    "Observed SEP End Time": "obsEndTime",
+    "Observed SEP Duration": "obsDuration",
+    "Observed SEP Fluence": "obsFluence",
+    "Observed SEP Peak Intensity (Onset Peak)": "obsPeakIntensity",
+    "Observed SEP Peak Intensity (Onset Peak) Time": "obsPeakTime",
+    "Observed SEP Peak Intensity Max (Max Flux)": "obsMaxIntensity",
+    "Observed SEP Peak Intensity Max (Max Flux) Time": "obsMaxTime",
+    "Predicted SEP All Clear": "preAllClear",
+    "Predicted SEP Probability": "preProb",
+    "Predicted SEP Start Time": "preStartTime",
+    "Predicted SEP End Time": "preEndTime",
+    "Predicted SEP Duration": "preDuration",
+    "Predicted SEP Fluence": "preFluence",
+    "Predicted SEP Peak Intensity (Onset Peak)": "prePeakIntensity",
+    "Predicted SEP Peak Intensity (Onset Peak) Time": "prePeakTime",
+    "Predicted SEP Peak Intensity Max (Max Flux)": "preMaxIntensity",
+    "Predicted SEP Peak Intensity Max (Max Flux) Time": "preMaxTime",
+    "Prediction Window Start": "preWindowStart",
+    "Prediction Window End": "preWindowEnd",
+    "Forecast Issue Time": "preIssueTime",
+    "Prediction CME Latitude": "cmeLatitude",
+    "Prediction CME Longitude": "cmeLongitude",
+    "Prediction CME Speed": "cmeSpeed",
+    "Prediction CME Half Width": "cmeHalfWidth",
+    "Prediction Flare Latitude": "flareLatitude",
+    "Prediction Flare Longitude": "flareLongitude",
+    "Prediction Flare Intensity": "flareIntensity",
+    "All Clear Match Status": "matAllClear",
+    "Probability Match Status": "matProb",
+    "Start Time Match Status": "matStartTime",
+    "End Time Match Status": "matEndTime",
+    "Duration Match Status": "matDuration",
+    "Fluence Match Status": "matFluence",
+    "Peak Intensity Match Status": "matPeakIntensity",
+    "Peak Intensity Max Match Status": "matMaxIntensity"
+  },
+  "matches_to_rename": {
+    "Trigger/Input after Observed Phenomenon": "Input after Observation"
+  },
+  "models_to_rename": {
+    "MAG4_SHARP_HMI": {
+      "name": "MAG4 (SHARP)",
+      "key": "mag4sharp"
+    },
+    "MAG4_SHARP": {
+      "name": "MAG4 (SHARP)",
+      "key": "mag4sharp"
+    },
+    "MAG4_SHARP_FE": {
+      "name": "MAG4 (SHARP FE)",
+      "key": "mag4sharpfe"
+    },
+    "MAG4_LOS_FEr": {
+      "name": "MAG4 (LOS FEr)",
+      "key": "mag4losfer"
+    },
+    "MAG4_LOS_FE": {
+      "name": "MAG4 (LOS FE)",
+      "key": "mag4losfe"
+    },
+    "MAG4_LOS_r": {
+      "name": "MAG4 (LOS r)",
+      "key": "mag4losr"
+    },
+    "SEPMOD": {
+      "name": "SEPMOD",
+      "key": "sepmod"
+    },
+    "UMASEP-10": {
+      "name": "UMASEP-10",
+      "key": "umasep10"
+    },
+    "UMASEP-10 SOD": {
+      "name": "UMASEP-10 (SOD)",
+      "key": "umasep10sod"
+    },
+    "UMASEP-100": {
+      "name": "UMASEP-100",
+      "key": "umasep100"
+    },
+    "UMASEP-100 PCP": {
+      "name": "UMASEP-100 (PCP)",
+      "key": "umasep100pcp"
+    },
+    "UMASEP-100 WCP": {
+      "name": "UMASEP-100 (WCP)",
+      "key": "umasep100wcp"
+    },
+    "UMASEP-10 PCP": {
+      "name": "UMASEP-10 (PCP)",
+      "key": "umasep10pcp"
+    },
+    "UMASEP-10 WCP": {
+      "name": "UMASEP-10 (WCP)",
+      "key": "umasep10wcp"
+    },
+    "UMASEP-30": {
+      "name": "UMASEP-30",
+      "key": "umasep30"
+    },
+    "UMASEP-30 PCP": {
+      "name": "UMASEP-30 (PCP)",
+      "key": "umasep30pcp"
+    },
+    "UMASEP-30 WCP": {
+      "name": "UMASEP-30 (WCP)",
+      "key": "umasep30wcp"
+    },
+    "UMASEP-50": {
+      "name": "UMASEP-50",
+      "key": "umasep50"
+    },
+    "UMASEP-50 PCP": {
+      "name": "UMASEP-50 (PCP)",
+      "key": "umasep50pcp"
+    },
+    "UMASEP-50 WCP": {
+      "name": "UMASEP-50 (WCP)",
+      "key": "umasep50wcp"
+    },
+    "COMESEP flare only": {
+      "name": "COMESEP (f)",
+      "key": "comesepf"
+    },
+    "COMESEP flare+CME ": {
+      "name": "COMESEP (f+CME)",
+      "key": "comesepfcme"
+    },
+    "SEPSTER2D": {
+      "name": "SEPSTER2D",
+      "key": "sepster2d"
+    },
+    "SEPSTER2D CME": {
+      "name": "SEPSTER2D",
+      "key": "sepster2d"
+    },
+    "SEPSTER (Parker Spiral)": {
+      "name": "SEPSTER (PS)",
+      "key": "sepsterps"
+    },
+    "SEPSTER (WSA-ENLIL)": {
+      "name": "SEPSTER (WSA-ENLIL)",
+      "key": "sepsterwsaenlil"
+    },
+    "MagPy_SHARP_HMI_CEA": {
+      "name": "MagPy",
+      "key": "magpy"
+    },
+    "MagPy_SHARP_HMI_CEA_5": {
+      "name": "MagPy (SHARP 5)",
+      "key": "magpysharp5"
+    },
+    "MagPy_SHARP_HMI_CEA_7": {
+      "name": "MagPy (SHARP 7)",
+      "key": "magpysharp7"
+    },
+    "MagPy_SHARP_HMI_CEA_9": {
+      "name": "MagPy (SHARP 9)",
+      "key": "magpysharp9"
+    },
+    "MagPy_SHARP_HMI_CEA_11": {
+      "name": "MagPy (SHARP 11)",
+      "key": "magpysharp11"
+    },
+    "MagPy_SHARP_HMI_CEA_13": {
+      "name": "MagPy (SHARP 13)",
+      "key": "magpysharp13"
+    },
+    "MagPy_SHARP_HMI_CEA_15": {
+      "name": "MagPy (SHARP 15)",
+      "key": "magpysharp15"
+    },
+    "MagPy_SHARP_HMI_CEA_17": {
+      "name": "MagPy (SHARP 17)",
+      "key": "magpysharp17"
+    },
+    "MagPy_LOS_5": {
+      "name": "MagPy (LOS 5)",
+      "key": "magpylos5"
+    },
+    "MagPy_LOS_7": {
+      "name": "MagPy (LOS 7)",
+      "key": "magpylos7"
+    },
+    "MagPy_LOS_9": {
+      "name": "MagPy (LOS 9)",
+      "key": "magpylos9"
+    },
+    "MagPy_LOS_11": {
+      "name": "MagPy (LOS 11)",
+      "key": "magpylos11"
+    },
+    "MagPy_LOS_13": {
+      "name": "MagPy (LOS 13)",
+      "key": "magpylos13"
+    },
+    "MagPy_LOS_15": {
+      "name": "MagPy (LOS 15)",
+      "key": "magpylos15"
+    },
+    "MagPy_LOS_17": {
+      "name": "MagPy (LOS 17)",
+      "key": "magpylos17"
+    },
+    "MFLAMPA": {
+      "name": "M-FLAMPA",
+      "key": "mflampa"
+    },
+    "SFS-Update": {
+      "name": "PPS",
+      "key": "pps"
+    },
+    "STAT": {
+      "name": "STAT",
+      "key": "stat"
+    },
+    "ADEPT-AFRL": {
+      "name": "ADEPT",
+      "key": "adept"
+    },
+    "ADEPT-AFRL 1hr": {
+      "name": "ADEPT (1hr)",
+      "key": "adept1hr"
+    },
+    "ADEPT-AFRL 6hr": {
+      "name": "ADEPT (6hr)",
+      "key": "adept6hr"
+    },
+    "ZEUS+iPATH_CME": {
+      "name": "IPATH (CME)",
+      "key": "ipathcme"
+    },
+    "ZEUS+iPATH_Flare": {
+      "name": "IPATH (Flare)",
+      "key": "ipathflare"
+    },
+    "MEMPSEP_Mean": {
+      "name": "MEMPSEP (Mean)",
+      "key": "memsepmean"
+    },
+    "MEMPSEP_Median": {
+      "name": "MEMPSEP (Median)",
+      "key": "memsepmedian"
+    },
+    "SAWS-ASPECS CME": {
+      "name": "ASPECS (CME)",
+      "key": "aspecscme"
+    },
+    "SAWS-ASPECS CME 50%": {
+      "name": "ASPECS (CME 50)",
+      "key": "aspecscme50"
+    },
+    "SAWS-ASPECS CME 90%": {
+      "name": "ASPECS (CME 90)",
+      "key": "aspecscme90"
+    },
+    "SAWS-ASPECS CME electrons": {
+      "name": "ASPECS (CME+e)",
+      "key": "aspecscmee"
+    },
+    "SAWS-ASPECS CME electrons 50%": {
+      "name": "ASPECS (CME+e 50)",
+      "key": "aspecscmee50"
+    },
+    "SAWS-ASPECS CME electrons 90%": {
+      "name": "ASPECS (CME+e 90)",
+      "key": "aspecscmee90"
+    },
+    "SAWS-ASPECS CME_SOHO": {
+      "name": "ASPECS (sCME)",
+      "key": "aspecsscme"
+    },
+    "SAWS-ASPECS CME (SOHO)": {
+      "name": "ASPECS (sCME)",
+      "key": "aspecsscme"
+    },
+    "SAWS-ASPECS CME_SOHO 50%": {
+      "name": "ASPECS (sCME 50)",
+      "key": "aspecsscme50"
+    },
+    "SAWS-ASPECS CME (SOHO) 50%": {
+      "name": "ASPECS (sCME 50)",
+      "key": "aspecsscme50"
+    },
+    "SAWS-ASPECS CME_SOHO 90%": {
+      "name": "ASPECS (sCME 90)",
+      "key": "aspecsscme90"
+    },
+    "SAWS-ASPECS CME (SOHO) 90%": {
+      "name": "ASPECS (sCME 90)",
+      "key": "aspecsscme90"
+    },
+    "SAWS-ASPECS CME_SOHO electrons": {
+      "name": "ASPECS (sCME+e)",
+      "key": "aspecsscmee"
+    },
+    "SAWS-ASPECS CME (SOHO) electrons": {
+      "name": "ASPECS (sCME+e)",
+      "key": "aspecsscmee"
+    },
+    "SAWS-ASPECS CME_SOHO electrons 50%": {
+      "name": "ASPECS (sCME+e 50)",
+      "key": "aspecsscmee50"
+    },
+    "SAWS-ASPECS CME (SOHO) electrons 50%": {
+      "name": "ASPECS (sCME+e 50)",
+      "key": "aspecsscmee50"
+    },
+    "SAWS-ASPECS CME_SOHO electrons 90%": {
+      "name": "ASPECS (sCME+e 90)",
+      "key": "aspecsscmee90"
+    },
+    "SAWS-ASPECS CME (SOHO) electrons 90%": {
+      "name": "ASPECS (sCME+e 90)",
+      "key": "aspecsscmee90"
+    },
+    "SAWS-ASPECS flare": {
+      "name": "ASPECS (f)",
+      "key": "aspecsf"
+    },
+    "SAWS-ASPECS flare 50%": {
+      "name": "ASPECS (f 50)",
+      "key": "aspecsf50"
+    },
+    "SAWS-ASPECS flare 90%": {
+      "name": "ASPECS (f 90)",
+      "key": "aspecsf90"
+    },
+    "SAWS-ASPECS flare + CME": {
+      "name": "ASPECS (f+CME)",
+      "key": "aspecsfcme"
+    },
+    "SAWS-ASPECS flare + CME 50%": {
+      "name": "ASPECS (f+CME 50)",
+      "key": "aspecsfcme50"
+    },
+    "SAWS-ASPECS flare + CME 90%": {
+      "name": "ASPECS (f+CME 90)",
+      "key": "aspecsfcme90"
+    },
+    "SAWS-ASPECS flare + CME electrons": {
+      "name": "ASPECS (f+CME+e)",
+      "key": "aspecsfcmee"
+    },
+    "SAWS-ASPECS flare + CME electrons 50%": {
+      "name": "ASPECS (f+CME+e 50)",
+      "key": "aspecsfcmee50"
+    },
+    "SAWS-ASPECS flare + CME electrons 90%": {
+      "name": "ASPECS (f+CME+e 90)",
+      "key": "aspecsfcmee90"
+    },
+    "SAWS-ASPECS flare + CME_SOHO": {
+      "name": "ASPECS (f+sCME)",
+      "key": "aspecsfscme"
+    },
+    "SAWS-ASPECS flare + CME (SOHO)": {
+      "name": "ASPECS (f+sCME)",
+      "key": "aspecsfscme"
+    },
+    "SAWS-ASPECS flare + CME_SOHO 50%": {
+      "name": "ASPECS (f+sCME 50)",
+      "key": "aspecsfscme50"
+    },
+    "SAWS-ASPECS flare + CME (SOHO) 50%": {
+      "name": "ASPECS (f+sCME 50)",
+      "key": "aspecsfscme50"
+    },
+    "SAWS-ASPECS flare + CME_SOHO 90%": {
+      "name": "ASPECS (f+sCME 90)",
+      "key": "aspecsfscme90"
+    },
+    "SAWS-ASPECS flare + CME (SOHO) 90%": {
+      "name": "ASPECS (f+sCME 90)",
+      "key": "aspecsfscme90"
+    },
+    "SAWS-ASPECS flare + CME_SOHO electrons": {
+      "name": "ASPECS (f+sCME+e)",
+      "key": "aspecsfscmee"
+    },
+    "SAWS-ASPECS flare + CME (SOHO) electrons": {
+      "name": "ASPECS (f+sCME+e)",
+      "key": "aspecsfscmee"
+    },
+    "SAWS-ASPECS flare + CME_SOHO electrons 50%": {
+      "name": "ASPECS (f+sCME+e 50)",
+      "key": "aspecsfscmee50"
+    },
+    "SAWS-ASPECS flare + CME (SOHO) electrons 50%": {
+      "name": "ASPECS (f+sCME+e 50)",
+      "key": "aspecsfscmee50"
+    },
+    "SAWS-ASPECS flare + CME_SOHO electrons 90%": {
+      "name": "ASPECS (f+sCME+e 90)",
+      "key": "aspecsfscmee90"
+    },
+    "SAWS-ASPECS flare + CME (SOHO) electrons 90%": {
+      "name": "ASPECS (f+sCME+e 90)",
+      "key": "aspecsfscmee90"
+    },
+    "SAWS-ASPECS flare electrons": {
+      "name": "ASPECS (f+e)",
+      "key": "aspecsfe"
+    },
+    "SAWS-ASPECS flare electrons 50%": {
+      "name": "ASPECS (f+e 50)",
+      "key": "aspecsfe50"
+    },
+    "SAWS-ASPECS flare electrons 90%": {
+      "name": "ASPECS (f+e 90)",
+      "key": "aspecsfe90"
+    },
+    "SAWS-ASPECS CME (M2M)": {
+      "name": "ASPECS (mCME)",
+      "key": "aspecsmcme"
+    },
+    "SAWS-ASPECS CME (M2M) 50%": {
+      "name": "ASPECS (mCME 50)",
+      "key": "aspecsmcme50"
+    },
+    "SAWS-ASPECS CME (M2M) 90%": {
+      "name": "ASPECS (mCME 90)",
+      "key": "aspecsmcme90"
+    },
+    "SAWS-ASPECS flare + CME (M2M)": {
+      "name": "ASPECS (f+mCME)",
+      "key": "aspecsfmcme"
+    },
+    "SAWS-ASPECS flare + CME (M2M) 50%": {
+      "name": "ASPECS (f+mCME 50)",
+      "key": "aspecsfmcme50"
+    },
+    "SAWS-ASPECS flare + CME (M2M) 90%": {
+      "name": "ASPECS (f+mCME 90)",
+      "key": "aspecsfmcme90"
+    },
+    "SAWS-ASPECS CME (M2M) electrons": {
+      "name": "ASPECS (mCME+e)",
+      "key": "aspecsmcmee"
+    },
+    "SAWS-ASPECS CME (M2M) electrons 50%": {
+      "name": "ASPECS (mCME+e 50)",
+      "key": "aspecsmcmee50"
+    },
+    "SAWS-ASPECS CME (M2M) electrons 90%": {
+      "name": "ASPECS (mCME+e 90)",
+      "key": "aspecsmcmee90"
+    },
+    "SAWS-ASPECS flare + CME (M2M) electrons": {
+      "name": "ASPECS (f+mCME+e)",
+      "key": "aspecsfmcmee"
+    },
+    "SAWS-ASPECS flare + CME (M2M) electrons 50%": {
+      "name": "ASPECS (f+mCME+e 50)",
+      "key": "aspecsfmcmee50"
+    },
+    "SAWS-ASPECS flare + CME (M2M) electrons 90%": {
+      "name": "ASPECS (f+mCME+e 90)",
+      "key": "aspecsfmcmee90"
+    },
+    "SAWS-ASPECS CME (CACTUS1)": {
+      "name": "ASPECS (c1CME)",
+      "key": "aspecsc1cme"
+    },
+    "SAWS-ASPECS CME (CACTUS1) 50%": {
+      "name": "ASPECS (c1CME 50)",
+      "key": "aspecsc1cme50"
+    },
+    "SAWS-ASPECS CME (CACTUS1) 90%": {
+      "name": "ASPECS (c1CME 90)",
+      "key": "aspecsc1cme90"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS1)": {
+      "name": "ASPECS (f+c1CME)",
+      "key": "aspecsfc1cme"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS1) 50%": {
+      "name": "ASPECS (f+c1CME 50)",
+      "key": "aspecsfc1cme50"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS1) 90%": {
+      "name": "ASPECS (f+c1CME 90)",
+      "key": "aspecsfc1cme90"
+    },
+    "SAWS-ASPECS CME (CACTUS1) electrons": {
+      "name": "ASPECS (c1CME+e)",
+      "key": "aspecsc1cmee"
+    },
+    "SAWS-ASPECS CME (CACTUS1) electrons 50%": {
+      "name": "ASPECS (c1CME+e 50)",
+      "key": "aspecsc1cmee50"
+    },
+    "SAWS-ASPECS CME (CACTUS1) electrons 90%": {
+      "name": "ASPECS (c1CME+e 90)",
+      "key": "aspecsc1cmee90"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS1) electrons": {
+      "name": "ASPECS (f+c1CME+e)",
+      "key": "aspecsfc1cmee"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS1) electrons 50%": {
+      "name": "ASPECS (f+c1CME+e 50)",
+      "key": "aspecsfc1cmee50"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS1) electrons 90%": {
+      "name": "ASPECS (f+c1CME+e 90)",
+      "key": "aspecsfc1cmee90"
+    },
+    "SAWS-ASPECS CME (CACTUS2)": {
+      "name": "ASPECS (c2CME)",
+      "key": "aspecsc2cme"
+    },
+    "SAWS-ASPECS CME (CACTUS2) 50%": {
+      "name": "ASPECS (c2CME 50)",
+      "key": "aspecsc2cme50"
+    },
+    "SAWS-ASPECS CME (CACTUS2) 90%": {
+      "name": "ASPECS (c2CME 90)",
+      "key": "aspecsc2cme90"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS2)": {
+      "name": "ASPECS (f+c2CME)",
+      "key": "aspecsfc2cme"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS2) 50%": {
+      "name": "ASPECS (f+c2CME 50)",
+      "key": "aspecsfc2cme50"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS2) 90%": {
+      "name": "ASPECS (f+c2CME 90)",
+      "key": "aspecsfc2cme90"
+    },
+    "SAWS-ASPECS CME (CACTUS2) electrons": {
+      "name": "ASPECS (c2CME+e)",
+      "key": "aspecsc2cmee"
+    },
+    "SAWS-ASPECS CME (CACTUS2) electrons 50%": {
+      "name": "ASPECS (c2CME+e 50)",
+      "key": "aspecsc2cmee50"
+    },
+    "SAWS-ASPECS CME (CACTUS2) electrons 90%": {
+      "name": "ASPECS (c2CME+e 90)",
+      "key": "aspecsc2cmee90"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS2) electrons": {
+      "name": "ASPECS (f+c2CME+e)",
+      "key": "aspecsfc2cmee"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS2) electrons 50%": {
+      "name": "ASPECS (f+c2CME+e 50)",
+      "key": "aspecsfc2cmee50"
+    },
+    "SAWS-ASPECS flare + CME (CACTUS2) electrons 90%": {
+      "name": "ASPECS (f+c2CME+e 90)",
+      "key": "aspecsfc2cmee90"
+    },
+    "SAWS-ASPECS nowcast 50%": {
+      "name": "ASPECS (now 50)",
+      "key": "aspecsnow50"
+    },
+    "SAWS-ASPECS nowcast 90%": {
+      "name": "ASPECS (now 90)",
+      "key": "aspecsnow90"
+    },
+    "SAWS-ASPECS 0-6 hrs 50%": {
+      "name": "ASPECS (6hr 50)",
+      "key": "aspecs650"
+    },
+    "SAWS-ASPECS 0-6 hrs 90%": {
+      "name": "ASPECS (6hr 90)",
+      "key": "aspecs690"
+    },
+    "SAWS-ASPECS 0-12 hrs 50%": {
+      "name": "ASPECS (12hr 50)",
+      "key": "aspecs1250"
+    },
+    "SAWS-ASPECS 0-12 hrs 90%": {
+      "name": "ASPECS (12hr 90)",
+      "key": "aspecs1290"
+    },
+    "SAWS-ASPECS 0-24 hrs 50%": {
+      "name": "ASPECS (24hr 50)",
+      "key": "aspecs2450"
+    },
+    "SAWS-ASPECS 0-24 hrs 90%": {
+      "name": "ASPECS (24hr 90)",
+      "key": "aspecs2490"
+    },
+    "SAWS-ASPECS 0-48 hrs 50%": {
+      "name": "ASPECS (48hr 50)",
+      "key": "aspecs4850"
+    },
+    "SAWS-ASPECS 0-48 hrs 90%": {
+      "name": "ASPECS (48hr 90)",
+      "key": "aspecs4890"
+    },
+    "SAWS-ASPECS 0-72 hrs 50%": {
+      "name": "ASPECS (72hr 50)",
+      "key": "aspecs7250"
+    },
+    "SAWS-ASPECS 0-72 hrs 90%": {
+      "name": "ASPECS (72hr 90)",
+      "key": "aspecs7290"
+    },
+    "SAWS-ASPECS": {
+      "name": "ASPECS",
+      "key": "aspecs"
+    },
+    "SAWS-ASPECS 50%": {
+      "name": "ASPECS (50)",
+      "key": "aspecs50"
+    },
+    "SAWS-ASPECS 90%": {
+      "name": "ASPECS (90)",
+      "key": "aspecs90"
+    },
+    "SAWS-ASPECS 0-6 hrs": {
+      "name": "ASPECS (6hr)",
+      "key": "aspecs6"
+    },
+    "SAWS-ASPECS 0-12 hrs": {
+      "name": "ASPECS (12hr)",
+      "key": "aspecs12"
+    },
+    "SAWS-ASPECS 0-24 hrs": {
+      "name": "ASPECS (24hr)",
+      "key": "aspecs24"
+    },
+    "SAWS-ASPECS 0-48 hrs": {
+      "name": "ASPECS (48hr)",
+      "key": "aspecs48"
+    },
+    "SAWS-ASPECS 0-72 hrs": {
+      "name": "ASPECS (72hr)",
+      "key": "aspecs72"
+    },
+    "Lavasa": {
+      "name": "Lavasa",
+      "key": "lavasa"
+    },
+    "SPREAdFAST": {
+      "name": "SPREAdFAST",
+      "key": "spreadfast"
+    },
+    "cRT+AE10": {
+      "name": "CRT+AE10",
+      "key": "crtae10"
+    },
+    "SEPSAT": {
+      "name": "SEPSAT",
+      "key": "sepsat"
+    },
+    "UNSPELL flare": {
+      "name": "UNSPELL (f)",
+      "key": "unspellf"
+    },
+    "SPRINTS Post Eruptive 0-24 hrs": {
+      "name": "SPRINTS (post 0-24)",
+      "key": "sprints24"
+    },
+    "SPRINTS Post Eruptive 24-48 hrs": {
+      "name": "SPRINTS (post 24-48)",
+      "key": "sprints48"
+    },
+    "SPRINTS Post Eruptive 48-72 hrs": {
+      "name": "SPRINTS (post 48-72)",
+      "key": "sprints72"
+    },
+    "SPRINTS Post Eruptive 72-96 hrs": {
+      "name": "SPRINTS (post 72-96)",
+      "key": "sprints96"
+    },
+    "GSU All Clear": {
+      "name": "GSU",
+      "key": "gsu"
+    },
+    "swpc_warning": {
+      "name": "SWPC Warning",
+      "key": "swpcwarning"
+    },
+    "SWPC Day 1": {
+      "name": "SWPC Day 1",
+      "key": "swpcday1"
+    },
+    "HESPERIA REleASE ACE 30-min": {
+      "name": "REleASE (ACE 30-min)",
+      "key": "releaseace30"
+    },
+    "HESPERIA REleASE ACE 60-min": {
+      "name": "REleASE (ACE 60-min)",
+      "key": "releaseace60"
+    },
+    "HESPERIA REleASE ACE 90-min": {
+      "name": "REleASE (ACE 90-min)",
+      "key": "releaseace90"
+    },
+    "HESPERIA REleASE SOHO 30-min": {
+      "name": "REleASE (SOHO 30-min)",
+      "key": "releasesoho30"
+    },
+    "HESPERIA REleASE SOHO 60-min": {
+      "name": "REleASE (SOHO 60-min)",
+      "key": "releasesoho60"
+    },
+    "HESPERIA REleASE SOHO 90-min": {
+      "name": "REleASE (SOHO 90-min)",
+      "key": "releasesoho90"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+conversion_code/__pycache__/
+push_vivid/__pycache__/
+.env*
+*.log
+*.json
+!conversion_code/cc_config.json
