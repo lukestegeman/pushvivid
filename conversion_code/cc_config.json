@@ -3,10 +3,12 @@
     "min.5.0.max.-1.0.units.MeV": 5.0,
     "min.10.0.max.-1.0.units.MeV_min.5.0.max.-1.0.units.MeV": 5.0,
     "min.10.0.max.-1.0.units.MeV_min.15.8.max.39.8.units.MeV": 10.0,
+    "min.10.0.max.-1.0.units.MeV_min.28.2.max.50.1.units.MeV": 10.0,
     "min.10.0.max.-1.0.units.MeV": 10.0,
     "min.30.0.max.-1.0.units.MeV": 30.0,
     "min.50.0.max.-1.0.units.MeV": 50.0,
-    "min.100.0.max.-1.0.units.MeV": 100.0
+    "min.100.0.max.-1.0.units.MeV": 100.0,
+    "min.100.0.max.-1.0.units.MeV_min.28.2.max.50.1.units.MeV": 100.0
   },
   "threshold_conversion": {
     "threshold.1.0.units.1 / (cm2 s sr)": 1.0,

@@ -9,6 +9,31 @@ from custom_logger import logger, create_logger
 pd.options.mode.chained_assignment = None  # default='warn'
 
 
+def _load_from_partitions(partition_path, date_start, date_end):
+    """ Read only the date range needed directly from the partitioned
+        Parquet data written by sphinxval, instead of loading the full
+        flat SPHINX_evaluated.pkl into memory.
+
+        Uses partition_io.py, VENDORED into this repo (conversion_code/
+        partition_io.py) rather than imported live from the sphinxval
+        repo. sphinxval, pushvivid, and mailsphinx are separate git
+        repositories -- a live cross-repo import has no version pinning,
+        is invisible to this repo's own tests, and breaks if sphinxval's
+        internal layout changes. See partition_io.py's own module
+        docstring for the full rationale. If you fix a bug in
+        partition_io.py, propagate the same fix to all three vendored
+        copies (sphinxval, pushvivid, mailsphinx).
+    """
+    import partition_io
+
+    logger.info(f'Reading date range {date_start} to {date_end} directly '
+        f'from partitions (no full flat pkl materialized).')
+    df = partition_io.read_partitions_for_date_range(partition_path,
+        'SPHINX_evaluated', 'Forecast Issue Time',
+        start_date=date_start, end_date=date_end)
+    return df
+
+
 def format_dts(dts):
   # takes list of datetime string, converts to pd timestamp, converts to formatted string
   if dts:
@@ -156,17 +181,29 @@ def convert_to_model_keys(df, model_conversion):
 
 
 def do_conversion(inFile, df=pd.DataFrame(), outFileRes=None, outFileObs=None, configFile='cc_config.json',
-  file_mod_profs='mod_profiles.json', file_obs_profs='obs_profiles.json', date_start=None, date_end=None):
+  file_mod_profs='mod_profiles.json', file_obs_profs='obs_profiles.json', date_start=None, date_end=None,
+  partition_path=None):
   
   logger.info('Conversion starting')
   
   # if the df is empty for some reason
   if df.empty:
-    if inFile:
+    if partition_path:
+      # READ ONLY THE REQUESTED DATE RANGE DIRECTLY FROM PARTITIONS --
+      # AVOIDS EVER LOADING FULL HISTORY INTO MEMORY. THE DATE FILTER IS
+      # ALREADY APPLIED BY read_partitions_for_date_range, SO THE
+      # post-hoc FILTER BLOCK BELOW BECOMES A NO-OP FOR THIS PATH (IT'S
+      # STILL SAFE TO RUN AGAIN -- FILTERING AN ALREADY-FILTERED
+      # DATAFRAME BY THE SAME RANGE IS IDEMPOTENT).
+      df = _load_from_partitions(partition_path, date_start, date_end)
+      if df.empty:
+        logger.warning(f'No data found in partitions for range '
+            f'{date_start} to {date_end}.')
+    elif inFile:
       logger.info('Reading in file ' + str(inFile))
       df = pd.read_pickle(inFile)
     else:
-      logger.error('Dataframe is empty and no input file provided')
+      logger.error('Dataframe is empty and no input file or partition path provided')
       exit()
   #dfks = df.columns.tolist()
   #for d in dfks:
@@ -251,7 +288,15 @@ if __name__ == '__main__':
   parser = argparse.ArgumentParser(description='Converts SPHINX output to ' \
                                                       'VIVID database formats')
   
-  parser.add_argument('-i', '--input', help='File path to SPHINX pkl file', required=False)
+  parser.add_argument('-i', '--input', help='File path to SPHINX pkl file. '
+                                  'Not needed if --PartitionPath is given.', required=False)
+  
+  parser.add_argument('-pp', '--PartitionPath', help='Directory holding sphinxval\'s '
+                                  'partitioned SPHINX_evaluated data. If given, only the '
+                                  'requested date range (--start/--end) is read directly '
+                                  'from partitions -- the full flat pkl is never loaded. '
+                                  'Takes precedence over -i/--input if both are given.',
+                                  type=str, required=False)
   
   parser.add_argument('-or', '--outputres', help='File name for saving',
                                   default='push_vivid_results.json', required=False)
@@ -283,4 +328,9 @@ if __name__ == '__main__':
   # logger
   create_logger(args.verbose)
   
-  do_conversion(args.input, pd.DataFrame(), args.outputres, args.outputobs, args.config, args.filemod, args.fileobs, args.start, args.end)
+  if not args.input and not args.PartitionPath:
+    logger.error('Must provide either -i/--input (pkl file) or -pp/--PartitionPath.')
+    exit()
+  
+  do_conversion(args.input, pd.DataFrame(), args.outputres, args.outputobs, args.config,
+      args.filemod, args.fileobs, args.start, args.end, args.PartitionPath)
