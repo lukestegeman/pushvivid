@@ -179,13 +179,20 @@ def convert_to_model_keys(df, model_conversion):
   df['keyname'] = df['Model'].map(lambda x: dct_models.get(x, x))
   return df
 
-
 def do_conversion(inFile, df=pd.DataFrame(), outFileRes=None, outFileObs=None, configFile='cc_config.json',
   file_mod_profs='mod_profiles.json', file_obs_profs='obs_profiles.json', date_start=None, date_end=None,
   partition_path=None):
-  
+
   logger.info('Conversion starting')
-  
+
+  # date_end IS AN EXCLUSIVE END: THE FIRST DAY AFTER THE RANGE, AS run_cron.sh PASSES IT
+  # (--pushvivid-end, E.G. "2025-02-01" FOR JANUARY; MailSPHINX USES THE SAME VALUE WITH <).
+  # THE PARTITION READ (read_partitions_for_date_range'S end_ts) AND THE FILTER BELOW BOTH
+  # COMPARE WITH <=, SO MOVE THE END ONE MICROSECOND EARLIER TO EXCLUDE IT. (TREATING IT AS AN
+  # INCLUSIVE LAST DAY PUSHED THE FIRST DAY OF THE NEXT MONTH WITH BOTH MONTHS.)
+  if date_end:
+      date_end = pd.to_datetime(date_end) - pd.Timedelta(microseconds=1)
+
   # if the df is empty for some reason
   if df.empty:
     if partition_path:
@@ -319,9 +326,9 @@ if __name__ == '__main__':
   
   parser.add_argument('-sd', '--start', help='Start datetime string ' \
         '(YYYY-MM-DD)', type=str)
-  
-  parser.add_argument('-ed', '--end', help='End datetime string ' \
-      '(YYYY-MM-DD)', type=str)
+ 
+  parser.add_argument('-ed', '--end', help='End date (YYYY-MM-DD), exclusive: the first day ' \
+      'after the range', type=str)
   
   args = parser.parse_args()
   
