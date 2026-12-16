@@ -185,13 +185,13 @@ def do_conversion(inFile, df=pd.DataFrame(), outFileRes=None, outFileObs=None, c
 
   logger.info('Conversion starting')
 
-  # date_end IS AN EXCLUSIVE END: THE FIRST DAY AFTER THE RANGE, AS run_cron.sh PASSES IT
-  # (--pushvivid-end, E.G. "2025-02-01" FOR JANUARY; MailSPHINX USES THE SAME VALUE WITH <).
-  # THE PARTITION READ (read_partitions_for_date_range'S end_ts) AND THE FILTER BELOW BOTH
-  # COMPARE WITH <=, SO MOVE THE END ONE MICROSECOND EARLIER TO EXCLUDE IT. (TREATING IT AS AN
-  # INCLUSIVE LAST DAY PUSHED THE FIRST DAY OF THE NEXT MONTH WITH BOTH MONTHS.)
+  # date_end IS THE LAST DAY OF THE RANGE, INCLUSIVE (YYYY-MM-DD), AS run_all_months.sh,
+  # run_preparation.sh AND run_cron.sh PASS IT (MailSPHINX READS ITS END THE SAME WAY).
+  # pd.to_datetime() PARSES A BARE DATE AS MIDNIGHT AT THE START OF THE DAY, AND BOTH THE PARTITION
+  # READ (read_partitions_for_date_range'S end_ts) AND THE FILTER BELOW COMPARE WITH <=, SO MOVE THE
+  # END TO THE LAST MICROSECOND OF THAT DAY TO INCLUDE ALL OF IT.
   if date_end:
-      date_end = pd.to_datetime(date_end) - pd.Timedelta(microseconds=1)
+      date_end = pd.to_datetime(date_end) + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
 
   # if the df is empty for some reason
   if df.empty:
@@ -326,9 +326,9 @@ if __name__ == '__main__':
   
   parser.add_argument('-sd', '--start', help='Start datetime string ' \
         '(YYYY-MM-DD)', type=str)
- 
-  parser.add_argument('-ed', '--end', help='End date (YYYY-MM-DD), exclusive: the first day ' \
-      'after the range', type=str)
+
+  parser.add_argument('-ed', '--end', help='End date (YYYY-MM-DD), inclusive: the last day ' \
+      'of the range', type=str)
   
   args = parser.parse_args()
   
