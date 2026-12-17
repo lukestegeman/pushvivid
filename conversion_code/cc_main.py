@@ -191,7 +191,9 @@ def do_conversion(inFile, df=pd.DataFrame(), outFileRes=None, outFileObs=None, c
   # READ (read_partitions_for_date_range'S end_ts) AND THE FILTER BELOW COMPARE WITH <=, SO MOVE THE
   # END TO THE LAST MICROSECOND OF THAT DAY TO INCLUDE ALL OF IT.
   if date_end:
-      date_end = pd.to_datetime(date_end) + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
+      #POSITIONAL VALUE WITH AN EXPLICIT UNIT: pd.Timedelta(days=1) TRIGGERS NUMPY'S "GENERIC UNIT"
+      #DeprecationWarning UNDER pandas 2.3 WITH numpy 2.5
+      date_end = pd.Timestamp(date_end) + pd.Timedelta(1, unit='D') - pd.Timedelta(1, unit='us')
 
   # if the df is empty for some reason
   if df.empty:
