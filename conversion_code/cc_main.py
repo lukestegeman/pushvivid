@@ -9,6 +9,31 @@ from custom_logger import logger, create_logger
 pd.options.mode.chained_assignment = None  # default='warn'
 
 
+def _load_from_partitions(partition_path, date_start, date_end):
+    """ Read only the date range needed directly from the partitioned
+        Parquet data written by sphinxval, instead of loading the full
+        flat SPHINX_evaluated.pkl into memory.
+
+        Uses partition_io.py, VENDORED into this repo (conversion_code/
+        partition_io.py) rather than imported live from the sphinxval
+        repo. sphinxval, pushvivid, and mailsphinx are separate git
+        repositories -- a live cross-repo import has no version pinning,
+        is invisible to this repo's own tests, and breaks if sphinxval's
+        internal layout changes. See partition_io.py's own module
+        docstring for the full rationale. If you fix a bug in
+        partition_io.py, propagate the same fix to all three vendored
+        copies (sphinxval, pushvivid, mailsphinx).
+    """
+    import partition_io
+
+    logger.info(f'Reading date range {date_start} to {date_end} directly '
+        f'from partitions (no full flat pkl materialized).')
+    df = partition_io.read_partitions_for_date_range(partition_path,
+        'SPHINX_evaluated', 'Forecast Issue Time',
+        start_date=date_start, end_date=date_end)
+    return df
+
+
 def format_dts(dts):
   # takes list of datetime string, converts to pd timestamp, converts to formatted string
   if dts:
@@ -154,19 +179,40 @@ def convert_to_model_keys(df, model_conversion):
   df['keyname'] = df['Model'].map(lambda x: dct_models.get(x, x))
   return df
 
-
 def do_conversion(inFile, df=pd.DataFrame(), outFileRes=None, outFileObs=None, configFile='cc_config.json',
-  file_mod_profs='mod_profiles.json', file_obs_profs='obs_profiles.json', date_start=None, date_end=None):
-  
+  file_mod_profs='mod_profiles.json', file_obs_profs='obs_profiles.json', date_start=None, date_end=None,
+  partition_path=None):
+
   logger.info('Conversion starting')
-  
+
+  # date_end IS THE LAST DAY OF THE RANGE, INCLUSIVE (YYYY-MM-DD), AS run_all_months.sh,
+  # run_preparation.sh AND run_cron.sh PASS IT (MailSPHINX READS ITS END THE SAME WAY).
+  # pd.to_datetime() PARSES A BARE DATE AS MIDNIGHT AT THE START OF THE DAY, AND BOTH THE PARTITION
+  # READ (read_partitions_for_date_range'S end_ts) AND THE FILTER BELOW COMPARE WITH <=, SO MOVE THE
+  # END TO THE LAST MICROSECOND OF THAT DAY TO INCLUDE ALL OF IT.
+  if date_end:
+      #POSITIONAL VALUE WITH AN EXPLICIT UNIT: pd.Timedelta(days=1) TRIGGERS NUMPY'S "GENERIC UNIT"
+      #DeprecationWarning UNDER pandas 2.3 WITH numpy 2.5
+      date_end = pd.Timestamp(date_end) + pd.Timedelta(1, unit='D') - pd.Timedelta(1, unit='us')
+
   # if the df is empty for some reason
   if df.empty:
-    if inFile:
+    if partition_path:
+      # READ ONLY THE REQUESTED DATE RANGE DIRECTLY FROM PARTITIONS --
+      # AVOIDS EVER LOADING FULL HISTORY INTO MEMORY. THE DATE FILTER IS
+      # ALREADY APPLIED BY read_partitions_for_date_range, SO THE
+      # post-hoc FILTER BLOCK BELOW BECOMES A NO-OP FOR THIS PATH (IT'S
+      # STILL SAFE TO RUN AGAIN -- FILTERING AN ALREADY-FILTERED
+      # DATAFRAME BY THE SAME RANGE IS IDEMPOTENT).
+      df = _load_from_partitions(partition_path, date_start, date_end)
+      if df.empty:
+        logger.warning(f'No data found in partitions for range '
+            f'{date_start} to {date_end}.')
+    elif inFile:
       logger.info('Reading in file ' + str(inFile))
       df = pd.read_pickle(inFile)
     else:
-      logger.error('Dataframe is empty and no input file provided')
+      logger.error('Dataframe is empty and no input file or partition path provided')
       exit()
   #dfks = df.columns.tolist()
   #for d in dfks:
@@ -251,7 +297,15 @@ if __name__ == '__main__':
   parser = argparse.ArgumentParser(description='Converts SPHINX output to ' \
                                                       'VIVID database formats')
   
-  parser.add_argument('-i', '--input', help='File path to SPHINX pkl file', required=False)
+  parser.add_argument('-i', '--input', help='File path to SPHINX pkl file. '
+                                  'Not needed if --PartitionPath is given.', required=False)
+  
+  parser.add_argument('-pp', '--PartitionPath', help='Directory holding sphinxval\'s '
+                                  'partitioned SPHINX_evaluated data. If given, only the '
+                                  'requested date range (--start/--end) is read directly '
+                                  'from partitions -- the full flat pkl is never loaded. '
+                                  'Takes precedence over -i/--input if both are given.',
+                                  type=str, required=False)
   
   parser.add_argument('-or', '--outputres', help='File name for saving',
                                   default='push_vivid_results.json', required=False)
@@ -274,13 +328,18 @@ if __name__ == '__main__':
   
   parser.add_argument('-sd', '--start', help='Start datetime string ' \
         '(YYYY-MM-DD)', type=str)
-  
-  parser.add_argument('-ed', '--end', help='End datetime string ' \
-      '(YYYY-MM-DD)', type=str)
+
+  parser.add_argument('-ed', '--end', help='End date (YYYY-MM-DD), inclusive: the last day ' \
+      'of the range', type=str)
   
   args = parser.parse_args()
   
   # logger
   create_logger(args.verbose)
   
-  do_conversion(args.input, pd.DataFrame(), args.outputres, args.outputobs, args.config, args.filemod, args.fileobs, args.start, args.end)
+  if not args.input and not args.PartitionPath:
+    logger.error('Must provide either -i/--input (pkl file) or -pp/--PartitionPath.')
+    exit()
+  
+  do_conversion(args.input, pd.DataFrame(), args.outputres, args.outputobs, args.config,
+      args.filemod, args.fileobs, args.start, args.end, args.PartitionPath)
