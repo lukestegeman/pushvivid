@@ -15,7 +15,8 @@
     "threshold.10.0.units.1 / (cm2 s sr)": 10.0,
     "threshold.1.0.units.1 / (s sr cm2)": 1.0,
     "threshold.10.0.units.1 / (s sr cm2)": 10.0,
-    "threshold.5.0.units.1 / (cm2 s sr)": 5.0
+    "threshold.5.0.units.1 / (cm2 s sr)": 5.0,
+    "threshold.5.0.units.1 / (s sr cm2)": 5.0
   },
   "observatories_to_rename": {
     "GOES-": "GOES"
